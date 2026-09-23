@@ -101,7 +101,7 @@ export function MyExercisesPage() {
             </div>
           }
         >
-          Ajoute un exercice : à chaque retour à la salle, WeightTracking
+          Ajoute un exercice et, à chaque retour à la salle, WeightTracking
           t’affiche ce que tu as soulevé la dernière fois.
         </EmptyState>
       )}
@@ -110,7 +110,7 @@ export function MyExercisesPage() {
         // Reste visible en haut pendant le défilement : on change de groupe d'un pouce.
         <nav
           aria-label="Groupes musculaires"
-          className="sticky top-0 z-20 -mx-4 -mt-4 [scrollbar-width:none] overflow-x-auto border-b border-rule bg-white px-4 [&::-webkit-scrollbar]:hidden"
+          className="sticky top-0 z-20 -mx-4 -mt-4 [scrollbar-width:none] overflow-x-auto border-b border-rule material px-4 [&::-webkit-scrollbar]:hidden"
         >
           <ul className="flex gap-5 whitespace-nowrap">
             {[

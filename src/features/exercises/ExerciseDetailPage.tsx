@@ -167,7 +167,7 @@ function AddBar({ exercise }: { exercise: Exercise }) {
   if (owned === undefined) return null
 
   return (
-    <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] -mx-4 mt-12 bg-white px-4 py-3">
+    <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] -mx-4 mt-12 material px-4 py-3">
       {owned ? (
         <Link to="/" className={`${buttonSecondary} w-full`}>
           <CheckIcon className="size-6 text-electric" /> Dans mes exercices

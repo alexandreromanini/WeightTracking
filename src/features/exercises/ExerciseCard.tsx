@@ -18,10 +18,9 @@ export function ExerciseCard({ exercise }: { exercise: Exercise }) {
       />
       <div className="min-w-0">
         <h3 className="leading-snug font-bold">{exercise.name}</h3>
-        <p className="mt-0.5 text-label text-steel">
-          {muscle && muscleLabel(muscle)}
-          {muscle && ' · '}
-          {equipmentLabel(exercise.equipment)}
+        <p className="mt-0.5 flex flex-wrap gap-x-3 text-label text-steel">
+          {muscle && <span>{muscleLabel(muscle)}</span>}
+          <span>{equipmentLabel(exercise.equipment)}</span>
         </p>
       </div>
     </Link>

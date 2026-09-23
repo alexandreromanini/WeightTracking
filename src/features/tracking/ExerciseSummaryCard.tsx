@@ -20,7 +20,7 @@ export function ExerciseSummaryCard({ exercise, summary, featured }: Props) {
         <h3 className="leading-snug font-bold">
           <Link
             to={`/suivi/${exercise.id}/seance`}
-            aria-label={`Nouvelle séance : ${exercise.name}`}
+            aria-label={`Noter une séance de ${exercise.name}`}
             className="stretched outline-none after:absolute after:inset-0"
           >
             {exercise.name}
@@ -35,7 +35,7 @@ export function ExerciseSummaryCard({ exercise, summary, featured }: Props) {
 
       {last ? (
         <p className="mt-2 leading-none">
-          <span className="sr-only">Dernière séance : </span>
+          <span className="sr-only">Dernière séance </span>
           <Score set={last.set} size={featured ? 'giant' : 'score'} />
         </p>
       ) : (
@@ -68,7 +68,7 @@ export function ExerciseSummaryCard({ exercise, summary, featured }: Props) {
         {/* Au-dessus du lien étiré (z-10) pour rester cliquable. */}
         <Link
           to={`/suivi/${exercise.id}`}
-          aria-label={`Progression : ${exercise.name}`}
+          aria-label={`Courbe de ${exercise.name}`}
           className="relative z-10 -my-3 inline-flex min-h-11 shrink-0 items-center text-label font-bold text-electric underline decoration-2 underline-offset-4"
         >
           Courbe

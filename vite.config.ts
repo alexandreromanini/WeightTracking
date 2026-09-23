@@ -17,7 +17,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'WeightTracking · tes charges, séance après séance',
+        name: 'WeightTracking',
         short_name: 'WeightTracking',
         description:
           'Suivi de progression en musculation, exercice par exercice.',

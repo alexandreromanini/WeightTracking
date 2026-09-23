@@ -1,4 +1,4 @@
-# WeightTracking · direction artistique « Tableau d'affichage »
+# WeightTracking, direction artistique « Tableau d'affichage »
 
 WeightTracking se lit comme le tableau des charges d'une salle : des chiffres énormes, lisibles
 de loin, sur du blanc et du bleu nuit. Le chiffre est la vedette, le reste se tait.
@@ -16,6 +16,9 @@ prix aligné à droite).
 
 - Chargement : Google Fonts, `display=swap`, sous-ensembles latin découpés par `unicode-range`.
 - Échelle typographique : quarte juste (ratio 1,333) sur une base de 17 px.
+- Approche liée à la taille, jamais une valeur unique : +0,01 em sur les libellés,
+  0 sur le texte, de −0,01 à −0,035 em du titre de section au chiffre géant
+  (tokens `--text-*--letter-spacing`).
 
 | Token          | Taille  | Usage                                          |
 | -------------- | ------- | ---------------------------------------------- |
@@ -85,11 +88,25 @@ Une seule animation : quand un record tombe, le chiffre entre en glissant en bia
 (250 ms). Tout est désactivé avec `prefers-reduced-motion`. Les squelettes de
 chargement pulsent (fonctionnel). Rien d'autre ne bouge.
 
+Retour d'appui immédiat (classe `press`) : un bouton s'enfonce de 3 % en 100 ms dès
+que le doigt le touche, pas au relâchement. Ce n'est pas une animation décorative,
+c'est la réponse au geste. Désactivé avec `prefers-reduced-motion`.
+Le délai de tap mobile est supprimé (`touch-action: manipulation`).
+
+## Matériaux
+
+Seules les barres qui flottent au-dessus du contenu sont translucides (classe
+`material`) : la barre d'onglets, la barre des groupes musculaires, les barres
+d'action collées en bas. Le contenu défile dessous, ce qui montre qu'elles sont au
+premier plan. Avec `prefers-reduced-transparency`, elles redeviennent blanches et
+opaques. Avec `prefers-contrast: more`, les gris et les filets sont foncés.
+
 ## Texte
 
 - Tutoiement, phrases courtes, vocabulaire de salle (« charge », « série », « reps »).
 - Test de substitution : si la phrase marche pour une autre app, elle est réécrite.
-- Pas de tiret cadratin dans les titres ; séparateur « · ».
+- Pas de tiret cadratin, pas de point milieu « · », pas de deux-points dans les
+  textes de l'interface. Pour séparer deux informations, un espace visuel suffit.
 
 ## Interdits
 
@@ -97,7 +114,8 @@ chargement pulsent (fonctionnel). Rien d'autre ne bouge.
 - Surtitres au-dessus des titres.
 - Icônes décoratives ou icônes dans des cercles. Seules restent les icônes
   fonctionnelles (loupe, retour, fermer).
-- Couleurs Tailwind par défaut, dégradés, flou, verre dépoli.
+- Couleurs Tailwind par défaut, dégradés, flou décoratif (le verre n'est permis que
+  pour les barres flottantes, voir Matériaux).
 - Graisse 600 sur du texte courant.
 - Texte centré, sauf les onglets et la valeur d'un champ numérique.
-- Toute animation autre que celle du record.
+- Toute animation autre que celle du record et le retour d'appui.
