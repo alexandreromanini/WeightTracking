@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../../components/PageHeader'
 import { Stepper } from '../../components/Stepper'
-import { Score } from '../../components/Score'
+import { Score, SetList } from '../../components/Score'
 import { EmptyState, SkeletonList } from '../../components/states'
 import { buttonPrimary, buttonSecondary, linkAction } from '../../components/ui'
 import { db } from '../../db/db'
@@ -11,7 +11,6 @@ import {
   formatKg,
   formatLongDate,
   formatRelativeDay,
-  formatSet,
   toISODate,
 } from '../../lib/format'
 import {
@@ -183,7 +182,7 @@ function SessionForm({ exercise, history, editing }: SessionFormProps) {
             Dernière fois, {formatRelativeDay(previous.date)}
           </p>
           <p className="mt-0.5 font-bold">
-            {previous.sets.map(formatSet).join(' · ')}
+            <SetList sets={previous.sets} />
           </p>
         </div>
       )}
@@ -283,7 +282,7 @@ function SessionForm({ exercise, history, editing }: SessionFormProps) {
         />
       </label>
 
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-8 bg-white px-4 py-3">
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-8 material px-4 py-3">
         {error && (
           <p role="alert" className="mb-2 font-bold text-signal">
             L’enregistrement a échoué. Ta saisie est toujours là, réessaie.

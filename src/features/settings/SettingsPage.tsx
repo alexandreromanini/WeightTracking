@@ -165,7 +165,7 @@ export function SettingsPage() {
           </p>
           {hasData && (
             <p className="mt-1 text-label text-steel">
-              Pas de retour en arrière : exporte d’abord si tu as un doute.
+              Pas de retour en arrière, exporte d’abord si tu as un doute.
             </p>
           )}
           <div className="mt-4 flex flex-wrap items-center gap-x-5">
@@ -190,7 +190,7 @@ export function SettingsPage() {
 
       <Section
         title="Tes données restent ici"
-        text="Rien ne part sur un serveur : tout vit dans ce navigateur. Exporte un fichier de temps en temps, il se réimporte en un geste, même sur un autre téléphone."
+        text="Rien ne part sur un serveur, tout vit dans ce navigateur. Exporte un fichier de temps en temps, il se réimporte en un geste, même sur un autre téléphone."
       >
         <button
           type="button"
@@ -251,8 +251,8 @@ export function SettingsPage() {
           >
             free-exercise-db
           </a>
-          , une base libre de droits. Le 1RM est estimé avec la formule d’Epley
-          : poids × (1 + reps / 30).
+          , une base libre de droits. Le 1RM est estimé avec la formule d’Epley,
+          poids × (1 + reps / 30).
         </p>
       </Section>
     </>

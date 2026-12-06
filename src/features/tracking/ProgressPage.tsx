@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../../components/PageHeader'
-import { Score } from '../../components/Score'
+import { Score, SetList } from '../../components/Score'
 import { EmptyState, SkeletonList } from '../../components/states'
 import {
   buttonDanger,
@@ -16,7 +16,6 @@ import {
   formatKg,
   formatLongDate,
   formatRelativeDay,
-  formatSet,
   formatShortDate,
 } from '../../lib/format'
 import {
@@ -65,7 +64,7 @@ export function ProgressPage() {
     <>
       <PageHeader title={exercise.name} back={{ label: 'Mes exos', to: '/' }} />
 
-      {/* Asymétrique : le record prend les deux tiers, le reste s'empile à droite. */}
+      {/* Asymétrique, le record prend les deux tiers, le reste s'empile à droite. */}
       <dl className="grid grid-cols-[2fr_1fr] border-y border-rule">
         <div className="py-4 pr-3">
           <dt className="text-label text-steel">Record de charge</dt>
@@ -176,28 +175,16 @@ function HistoryItem({ entry, exerciseId, summary }: HistoryItemProps) {
         </time>
       </h3>
       <div>
-        {/* Une série ne se coupe jamais en fin de ligne. */}
         <p className="font-bold tabular-nums">
-          {entry.sets.map((set, i) => (
-            <span key={i}>
-              {i > 0 && ' · '}
-              <span className="whitespace-nowrap">{formatSet(set)}</span>
-            </span>
-          ))}
+          <SetList sets={entry.sets} />
         </p>
-        <p className="mt-0.5 text-label text-steel">
-          {formatRelativeDay(entry.date)}
+        <p className="mt-0.5 flex flex-wrap gap-x-3 text-label text-steel">
+          <span>{formatRelativeDay(entry.date)}</span>
           {holdsMax && (
-            <>
-              {' · '}
-              <span className="font-bold text-electric">Record de charge</span>
-            </>
+            <span className="font-bold text-electric">Record de charge</span>
           )}
           {holds1RM && (
-            <>
-              {' · '}
-              <span className="font-bold text-night">Meilleur 1RM</span>
-            </>
+            <span className="font-bold text-night">Meilleur 1RM</span>
           )}
         </p>
         {entry.note && (

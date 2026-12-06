@@ -26,21 +26,28 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Quarte juste (×1,333) sur une base de 17 px. */
+  /* Quarte juste (×1,333) sur une base de 17 px ; l'approche resserre les grandes tailles. */
   --text-label: 0.8125rem;
   --text-label--line-height: 1.35;
+  --text-label--letter-spacing: 0.01em;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0;
   --text-lead: 1.4167rem;
   --text-lead--line-height: 1.2;
+  --text-lead--letter-spacing: -0.01em;
   --text-title: 1.8889rem;
   --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
   --text-display: 2.5185rem;
   --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.025em;
   --text-score: 3.3577rem;
   --text-score--line-height: 0.95;
+  --text-score--letter-spacing: -0.03em;
   --text-giant: 4.4768rem;
   --text-giant--line-height: 0.9;
+  --text-giant--letter-spacing: -0.035em;
 
   /* La seule animation : un record qui tombe. */
   --animate-slam: slam 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -62,7 +69,6 @@
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 800;
-  letter-spacing: -0.01em;
 }
 
 /* Signature : la coupe en biais (bas de l'en-tête, bord du bouton principal). */
@@ -71,6 +77,30 @@
 }
 @utility cut-edge {
   clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+}
+
+/* Barres flottantes translucides : le contenu défile dessous (voir DESIGN.md). */
+@utility material {
+  background-color: color-mix(in srgb, var(--color-white) 80%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-white);
+    backdrop-filter: none;
+  }
+}
+
+/* Retour d'appui immédiat, sans mouvement si l'utilisateur en demande moins. */
+@utility press {
+  transition: transform 100ms ease-out;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }
 
 /* Photos en bichromie bleu nuit / blanc. */
@@ -86,6 +116,14 @@
   html {
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
+    /* Supprime le délai de tap mobile : la réponse part au doigt. */
+    touch-action: manipulation;
+  }
+  @media (prefers-contrast: more) {
+    :root {
+      --color-steel: #3d4257;
+      --color-rule: #8a90a6;
+    }
   }
   body {
     @apply bg-white font-sans text-body text-night antialiased;

@@ -3,10 +3,10 @@
 // Bouton principal : bleu électrique, bord droit coupé en biais (signature).
 // Le focus est dessiné à l'intérieur, sinon la coupe le masquerait.
 export const buttonPrimary =
-  'display cut-edge inline-flex min-h-14 items-center gap-3 bg-electric pr-10 pl-5 text-lead text-white focus-visible:outline-white focus-visible:-outline-offset-[6px] active:bg-night disabled:bg-steel'
+  'display cut-edge press inline-flex min-h-14 items-center gap-3 bg-electric pr-10 pl-5 text-lead text-white focus-visible:outline-white focus-visible:-outline-offset-[6px] active:bg-night disabled:bg-steel'
 
 export const buttonSecondary =
-  'inline-flex min-h-14 items-center gap-2 border-2 border-night bg-white px-5 font-bold text-night hover:bg-chalk active:bg-rule'
+  'press inline-flex min-h-14 items-center gap-2 border-2 border-night bg-white px-5 font-bold text-night hover:bg-chalk active:bg-rule'
 
 // Action discrète : lien souligné, pas de bouton encadré.
 export const linkAction =
@@ -17,4 +17,4 @@ export const linkDanger =
 
 // Bouton plein destructif, pour la confirmation finale.
 export const buttonDanger =
-  'inline-flex min-h-11 items-center bg-signal px-4 font-bold text-white active:bg-night'
+  'press inline-flex min-h-11 items-center bg-signal px-4 font-bold text-white active:bg-night'

@@ -31,3 +31,16 @@ export function Score({
     </span>
   )
 }
+
+/** Liste de séries espacées, sans séparateur typographique. */
+export function SetList({ sets }: { sets: readonly WorkoutSet[] }) {
+  return (
+    <span className="flex flex-wrap gap-x-4">
+      {sets.map((set, i) => (
+        <span key={i} className="whitespace-nowrap">
+          {formatSet(set)}
+        </span>
+      ))}
+    </span>
+  )
+}

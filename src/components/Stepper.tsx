@@ -12,7 +12,7 @@ interface Props {
 }
 
 const stepButton =
-  'min-h-14 font-bold text-night active:bg-rule disabled:text-steel'
+  'press min-h-14 font-bold text-night active:bg-rule disabled:text-steel'
 
 /** Champ numérique encadré de gros boutons −/+, utilisable au pouce. */
 export function Stepper({
