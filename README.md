@@ -23,14 +23,14 @@ démonstration.
 
 ## Ce que fait l’app
 
-On cherche un exercice en français (« développé couché », « rowing barre »,
-« tractions ») parmi les 876 de free-exercise-db, fautes de frappe comprises, puis on
+On cherche un exercice en français (« développé couché », « rowing barre »)
+parmi les 876 de free-exercise-db, fautes de frappe comprises, puis on
 l’ajoute à sa liste. L’accueil affiche pour chacun la dernière charge, le record et le
 1RM estimé avec la formule d’Epley. La liste est rangée par groupe musculaire (Pecs,
 Dos, Mollets…). En séance jambes, un tap sur « Mollets » ne montre plus que les mollets.
 
-La saisie reprend les séries de la dernière fois. Les boutons font ±2,5 kg et ±1 rep,
-la virgule est acceptée et une valeur invalide est soulignée en rouge. À
+La saisie reprend les séries de la dernière fois. Les boutons font ±2,5 kg et ±1 rep.
+La virgule est acceptée, et une valeur invalide est soulignée en rouge. À
 l’enregistrement, WeightTracking compare avec l’historique et signale une charge max
 battue, un 1RM battu, ou les deux.
 
@@ -99,18 +99,18 @@ compris l’écran Progression chargé à la demande, et met en cache les police
 photos d’exercices au fil de la navigation. Les photos sont demandées en CORS
 (`crossOrigin="anonymous"`), car une réponse « opaque » compterait environ 7 Mo dans le
 quota de stockage du navigateur. Les mises à jour sont proposées par un bandeau plutôt
-qu’appliquées d’office, un rechargement automatique effacerait une séance en cours de
+qu’appliquées d’office, car un rechargement automatique effacerait une séance en cours de
 saisie.
 
 **Poids toujours en kg.** Un futur choix kg ou lbs ne sera qu’une conversion à
 l’affichage.
 
-**Une direction artistique écrite, pas implicite.**
+**Une direction artistique documentée.**
 Le design « Tableau d’affichage » est décrit dans [`DESIGN.md`](DESIGN.md), avec les
 polices (Archivo étendu pour les chiffres, Atkinson Hyperlegible Next pour le texte),
 sept couleurs bleu et blanc, une échelle typographique en quarte juste et une liste
 d’interdits. Les valeurs par défaut de Tailwind (couleurs, tailles, rayons, ombres)
-sont désactivées dans `src/index.css`, une classe hors du système ne produit aucun style.
+sont désactivées dans `src/index.css`, donc une classe hors du système ne produit aucun style.
 
 **Des interactions inspirées des guides d’Apple.**
 Un bouton s’enfonce dès que le doigt le touche, pas au relâchement, et le délai de tap
@@ -164,7 +164,7 @@ démo**, ou utiliser le lien de l’accueil vide.
 
 ## Déploiement
 
-C’est un site statique, `npm run build` produit `dist/`.
+C’est un site statique. `npm run build` produit `dist/`.
 
 - **Vercel** demande seulement d’importer le dépôt. `vercel.json` renvoie toutes les
   routes vers `index.html` pour que React Router fonctionne au rechargement.
@@ -173,7 +173,7 @@ C’est un site statique, `npm run build` produit `dist/`.
 
 ## Limites connues
 
-- Les données restent dans le navigateur, il faut penser à exporter une sauvegarde.
+- Les données restent dans le navigateur, alors il faut penser à exporter une sauvegarde.
 - Hors ligne, la recherche suppose que le catalogue ait été chargé une première fois en
   ligne. Seules les photos déjà affichées sont en cache, les autres sont remplacées par
   des initiales.
