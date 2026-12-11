@@ -68,7 +68,7 @@ donc pas désynchroniser un record. Ces fonctions sont couvertes par des tests u
 
 **Une interface pour la source d’exercices.**
 `ExerciseProvider` isole free-exercise-db. Le JSON est téléchargé une fois, normalisé
-(validation de forme, URLs d’images absolues) puis mis en cache dans IndexedDB.
+(validation de forme, URL d’images absolues) puis mis en cache dans IndexedDB.
 Brancher une autre API comme wger revient à écrire un autre provider.
 
 **Recherche en français sur une base anglaise.**
